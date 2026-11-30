@@ -1,1 +1,2 @@
 # Notes
+DevOps = Dev + Ops
