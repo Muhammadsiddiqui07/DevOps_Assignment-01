@@ -1,3 +1,41 @@
+### Part 1, Task 1
+Problem 1: Dev aur Ops ke beech wall (silos). Developers feature jaldi banate hain, Ops tab deploy karta hai jab marzi, aur release toot jaye to ek doosre ko blame karte hain.
+Fix: DevOps mein dono teams ek shared responsibility lete hain ("you build it, you run it"), saath planning aur monitoring karte hain, blame ki jagah blameless culture.
+
+Problem 2: Bohat badi, kam frequent releases (3 mahine mein ek). Ek baar mein bohat saare changes jate hain, isliye risk zyada hota hai, bug dhoondna mushkil, aur feature users tak der se pohanchta hai.
+Fix: CI/CD pipeline se automated build, test aur deploy, taake chhote changes roz ya hafte mein release hon. Chhota change = kam risk, jaldi feedback, aasan rollback.
+
+### Part 1, Task 2
+1   Plan	GitHub Issues
+2	Code	Git / VS Code
+3	Build	npm / Maven (ya GitHub Actions)
+4	Test	Jest / Selenium
+5	Release	GitHub Actions
+6	Deploy	Docker / Ansible
+7	Operate	systemd / Kubernetes
+8	Monitor	Prometheus / Grafana
+
+### Part 1, Task 3
+Culture: team mein blameless retrospective rakho, har sprint ke baad bina kisi ko blame kiye seekho.
+Automation: GitHub Actions se har push par automatic test chalao.
+Lean: kaam chhote tasks mein todo, GitHub Projects board par WIP limit rakho.
+Measurement: commits, build time aur failed builds track karo (deployment frequency gino).
+Sharing: README aur wiki mein setup steps likho, aur code review mein knowledge share karo.
+
+### Part 1, Task 4
+
+(a) DORA metrics:
+
+Speed: Deployment Frequency, Lead Time for Changes
+Stability: Change Failure Rate, Time to Restore Service (MTTR)
+
+(b) Three Ways:
+
+Automated test jo push ko minutes mein fail kare: Feedback
+Outage ke baad blameless review: Continual learning
+Roz chhote changes release karna: Flow
+
+
 ### Part 2,Task 1
 Commands:
 ```bash
