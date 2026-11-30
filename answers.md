@@ -97,13 +97,26 @@ Explanation:
 3. `git commit` ke baad change ka snapshot Git ki history mein save ho gaya. Ab change **repository** mein hai, aur `git status` clean dikhata hai.
 
 
+![Part 3 Task 3](screenshots/part-03-task-03-b.png)
+Explanation:
+Maine `ssh-keygen -t ed25519` se SSH key pair banaya.
+Isse do files bani: `id_ed25519` (private key, ye sirf mere paas rehti hai) aur `id_ed25519.pub` (public key). 
+`cat` se public key dikhayi aur usay GitHub ki Settings, SSH keys mein add kiya.
+Ab GitHub mujhe is key se pehchanta hai, to push karte waqt password nahi poochta.
+
+
+
 ## Part 3, Task 4
 
-commands:
+Commands:
 ```bash
 ssh-keygen -t ed25519 -C "muhammadsiddiqui1410@gmail.com"
+cat ~/.ssh/id_ed25519.pub
+ssh -T git@github.com
 ```
+
 Output:
+```
 Generating public/private ed25519 key pair.
 Enter file in which to save the key (/home/muhammad/.ssh/id_ed25519):
 /home/muhammad/.ssh/id_ed25519 already exists.
@@ -114,49 +127,105 @@ Your identification has been saved in /home/muhammad/.ssh/id_ed25519
 Your public key has been saved in /home/muhammad/.ssh/id_ed25519.pub
 The key fingerprint is:
 SHA256:vokk+X0y4YYymJs4Vgb05+gWZml9UTCYx70MtSy68eA muhammadsiddiqui1410@gmail.com
-The key's randomart image is:
-+--[ED25519 256]--+
-|      +o+.       |
-| .   o +oo.      |
-|. .   ..+o.      |
-| . . ....o       |
-|  . *+  S        |
-|   X.+=o.        |
-|  Bo+Eo+..       |
-|.oo+o+.o=o.      |
-|o.+. oo.++       |
-+----[SHA256]-----+
-
-```
-
-command:
-```bash
-cat ~/.ssh/id_ed25519.pub
-```
-Output:
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMeycTTAJTDB2ZHLipmKQddYtL66jrVDC43Hf7HANXYR muhammadsiddiqui1410@gmail.com
-
-```
-command:
-```bash
- ssh -T git@github.com
-```
-Output:
 Hi Muhammadsiddiqui07! You've successfully authenticated, but GitHub does not provide shell access.
+```
 
-Command:
+[Part 3 Task 4 SSH key](screenshots/part-03-task-03-b.png) 
+[Part 3 Task 4 SSH key](screenshots/part-03-task-04.png) 
+
+Commands:
 ```bash
+git remote add origin https://github.com/Muhammadsiddiqui07/DevOps_Assignment-01.git
+git push -u origin main
+git remote set-url origin git@github.com:Muhammadsiddiqui07/DevOps_Assignment-01.git
+git remote -v
+git push -u origin main
 git log --oneline
 ```
+
 Output:
-fe1d94e (HEAD -> main) Update README with title
-3f3986b add README, answers and gitignore
+```
+Username for 'https://github.com': Muhammad Siddiqui
+Password for 'https://Muhammad%20Siddiqui@github.com':
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/Muhammadsiddiqui07/DevOps_Assignment-01.git/'
+origin  git@github.com:Muhammadsiddiqui07/DevOps_Assignment-01.git (fetch)
+origin  git@github.com:Muhammadsiddiqui07/DevOps_Assignment-01.git (push)
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (17/17), done.
+Writing objects: 100% (20/20), 1.15 MiB | 5.90 MiB/s, done.
+Total 20 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), done.
+To github.com:Muhammadsiddiqui07/DevOps_Assignment-01.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+(yahan apna latest git log --oneline ka real output, 4+ commits)
+```
+
+Explanation:
+SSH key kyun banayi, pehla HTTPS push kyun fail hua, set-url se SSH par kyun badla, aur origin / -u ka matlab
+
+
+### Part 4, Task 1 
+
+[part4, Task1](screenshots/part-4,%20task1.png)
+
+commands:
+```bash
+git switch -c add-notes
+echo "# Notes" > notes.md
+git add notes.md
+git commit -m "Add notes.md"
+echo "DevOps = Dev + Ops" >> notes.md
+git add notes.md
+git commit -m "Edit notes.md"
+git switch main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+git push
+```
+
+Output:
+-Switched to a new branch 'add-notes'
+-[add-notes 83a4879] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+-[add-notes 489802c] Edit notes.md
+ 1 file changed, 1 insertion(+)
+-M       answers.md
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'
+-Updating 2791976..489802c
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+-Deleted branch add-notes (was 489802c).
+-* 489802c (HEAD -> main) Edit notes.md
+* 83a4879 Add notes.md
+* 2791976 (origin/main) Update README with course name
+* 9ec901a Add README description
+* e5c8c91 Add Part 3 tasks 1-4 answers
+* fe1d94e Update README with title
+* 3f3986b add README, answers and gitignore
+-Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (6/6), 565 bytes | 40.00 KiB/s, done.
+Total 6 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 1 local object.
+To github.com:Muhammadsiddiqui07/DevOps_Assignment-01.git
+   2791976..489802c  main -> main
 
 ```
 
-![Part 3 Task 3](screenshots/part-03-task-03-b.png)
 Explanation:
-Maine `ssh-keygen -t ed25519` se SSH key pair banaya.
-Isse do files bani: `id_ed25519` (private key, ye sirf mere paas rehti hai) aur `id_ed25519.pub` (public key). 
-`cat` se public key dikhayi aur usay GitHub ki Settings, SSH keys mein add kiya.
-Ab GitHub mujhe is key se pehchanta hai, to push karte waqt password nahi poochta.
+main par branch banne ke baad koi naya commit nahi hua tha, isliye Git ne bas main ka pointer aage badha diya, naya merge commit nahi bana
+```
+
+### Part 4. Task 2
