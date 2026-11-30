@@ -1,3 +1,101 @@
+### Part 2,Task 1
+Commands:
+```bash
+mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+```
+Output:
+/home/muhammad/assignment/linux:
+data
+
+/home/muhammad/assignment/linux/data:
+archive  reports
+
+/home/muhammad/assignment/linux/data/archive:
+
+/home/muhammad/assignment/linux/data/reports:
+
+Explanation:
+mkdir -p zaroorat ke hisaab se saari parent directories (assignment, linux, data) bhi saath bana deta hai, aur agar pehle se maujood hon to error nahi deta. ls -R poora directory tree recursively dikhata hai
+
+
+### Part 2, Task 2
+[screenshot](screenshots/part2,%20task2.png)
+commands:
+```bash
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l
+```
+
+Output:
+total 4
+drwxr-xr-x 4 muhammad muhammad 4096 Nov 30 17:16 data
+-rw-r----- 1 muhammad muhammad    0 Nov 30 17:18 report.txt
+-rwxr-xr-- 1 muhammad muhammad    0 Nov 30 17:18 run.sh
+muhammad@SuperHydra97:~/assignment/linux$
+
+Explanation:
+Simple create report.txt and bash file or run.sh and give permission through chmod
+
+
+### Part 2, Task 3
+
+Commands:
+```bash
+cd ~/assignment/linux
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep ERROR server.log | wc -l
+grep WARN server.log | wc -l
+grep ERROR server.log | grep disk
+```
+Output:
+muhammad@SuperHydra97:~/assignment/linux$ printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+muhammad@SuperHydra97:~/assignment/linux$ grep ERROR server.log | wc -l
+5
+muhammad@SuperHydra97:~/assignment/linux$ grep WARN server.log | wc -l
+2
+muhammad@SuperHydra97:~/assignment/linux$ grep ERROR server.log | grep disk
+ERROR disk full
+ERROR disk full
+ERROR disk full
+muhammad@SuperHydra97:~/assignment/linux$
+
+### Part 2, Task 4
+Commands:
+```bash
+sleep 600 &
+ps aux | grep "sleep 600"
+kill <PID>
+sleep 600 &
+ps aux | grep "sleep 600"
+kill -9 <PID>
+ps aux | grep "sleep 600"
+```
+
+Output:
+[screenshot](screenshots/part2.%20task4.png)
+
+Explanation:
+yaha 2 tarha ke process kill perform hoye ha ak normal kill or ak forcefull kill jisko -9 se dakha ja sakta ha.
+
+
+### Part 2, Task 5
+commands:
+```bash
+whoami
+groups
+sudo apt update
+```
+
+Output:
+[screenshot](screenshots/part2,%20task5.png)
+
+Explanation:
+sudo har command ke liye alag se admin ijazat deta hai, aur command log hoti hai. Root login rehne par har galti (jaise galat rm) poore system par asar kar sakti hai, aur kisi ko pata bhi nahi chalta kisne kya kiya. Isliye single commands ke liye sudo safer hai.
+
 ## Part 3, Task 1
 
 Commands:
@@ -310,3 +408,4 @@ Output:
 [output-ss](screenshots/part%204,%20task%204.png)
 
 Issue link: https://github.com/Muhammadsiddiqui07/DevOps_Assignment-01/issues/1
+
