@@ -229,3 +229,84 @@ main par branch banne ke baad koi naya commit nahi hua tha, isliye Git ne bas ma
 ```
 
 ### Part 4. Task 2
+
+[part4, task2](screenshots/part%204,%20task%202.png)
+
+Commands:
+```bash
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Add greeting.txt"
+git switch -c branch-a
+echo "Hello from A" > greeting.txt
+git commit -am "Change greeting to A"
+git switch main
+git switch -c branch-b
+echo "Hello from B" > greeting.txt
+git commit -am "Change greeting to B"
+git switch main
+git merge branch-a
+git merge branch-b
+cat greeting.txt
+```
+
+Output:
+```
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+
+```
+Explanation:
+branch-a aur branch-b ne ek hi file ki ek hi line ko alag alag tarah badla. Git ko nahi pata ke kaunsa greeting sahi hai, ya dono chahiye, ya kuch aur. Ye faisla insaan ko karna padta hai, isliye Git ne merge rok kar markers laga diye.
+
+Solved Merged Conflict:
+[solved conflict](screenshots/part4,%20task-2-a.png)
+
+Explanation:
+Simpley overwrite the conflict text and kept both the content and add space and split into different lines
+
+
+### Part 4, Task 3
+Commands:
+```bash
+cd ~
+git clone git@github.com:Muhammadsiddiqui07/<partner-repo-name>.git
+cd <partner-repo-name>
+git switch -c add-muhammad-tip
+mkdir tips
+printf 'Tip 1: hello \nTip 2: Hi \nTip 3: Good night\n' > tips/muhammad.md
+git add tips/muhammad.md
+git commit -m "Add DevOps tips from Muhammad"
+git push -u origin add-muhammad-tip
+```
+
+Explanation:
+Explanation:
+Is task mein ek partner ke sath pull request workflow karna tha. Mere paas is waqt partner available nahi tha, isliye maine sirf commands likhe hain aur unka maqsad samjha hai:
+
+1. **Fork:** partner ki repo ko apne account mein copy karna, taake main original repo mein seedha change na karun.
+2. **Clone:** apne fork ko local machine par laana (`git clone`).
+3. **Branch:** `git switch -c add-muhammad-tip` se alag branch banayi, taake main branch safe rahe aur change alag track ho.
+4. **Commit aur push:** `tips/muhammad.md` mein 3 DevOps tips likh kar commit kiya aur `git push -u origin add-muhammad-tip` se apne fork par bheja.
+5. **Pull Request:** GitHub par fork ki branch se partner ki repo mein PR kholi, clear title aur description ke sath. PR ka matlab hai partner se kehna ke "mere changes review karke apni repo mein merge kar do".
+6. **Review:** partner ki PR ke "Files changed" tab mein kisi specific line par comment kiya, ek aur comment kiya, phir Approve ya Request changes choose kiya. Approve par "Merge pull request" se changes main branch mein chale jate hain.
+
+Note: partner na milne ki wajah se ye task live perform nahi hua, isliye PR links submit nahi kar saka. Ye baat maine instructor ko bhi bata di hai.
+
+## Part 4, Task 4
+
+Commands:
+```bash
+echo "Part 6 notes: scripts and cron" >> notes.md
+git add notes.md
+git commit -m "Add Part 6 notes. Closes #1"
+git push
+```
+
+Output:
+[output-ss](screenshots/part%204,%20task%204.png)
+
+Issue link: https://github.com/Muhammadsiddiqui07/DevOps_Assignment-01/issues/1
