@@ -472,3 +472,131 @@ Output:
 
 Explanation:
 id_ed25519_lab (bina .pub) private key hai aur sirf mere paas rehni chahiye. Agar koi aur le le to wo mere naam se un sab machines mein login kar sakta hai jahan meri public key lagi hai. Public key share karna safe hai.Partner available nahi tha, isliye maine ssh localhost use kiya
+
+
+### Part 6, Task 1
+
+Commands:
+```bash
+sudo systemctl start apache2
+nano sys_report.sh
+#yaha se bash file ki script ha 
+#!/bin/bash
+HOST=$(hostname)
+TODAY=$(date +%Y-%m-%d)
+echo "Hostname: $HOST"
+echo "Date: $TODAY"
+echo "User: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+
+chmod +x sys_report.sh
+./sys_report.sh
+```
+
+Output:
+[screenshot](screenshots/part6,%20task1.png)
+
+Explanation:
+phale sudo se systemctl start apache2 kia or phie bash file ain script likhi requirement jo th or phir usko chmod +x se executable banaya then output agaya jo screenshot main ha 
+
+### Part 6, Task 2
+
+Commands:
+```bash
+chmod +x backup_linux.sh
+ls -l backup_linux.sh
+./backup_linux.sh
+echo $?
+ls ~/assignment/backups
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+chmod +x backup_linux.sh
+ls -l backup_linux.sh
+./backup_linux.sh
+echo $?
+ls ~/assignment/backups
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+mv ~/assignment/linux ~/assignment/linux_old
+./backup_linux.sh
+echo $?
+mv ~/assignment/linux_old ~/assignment/linux
+
+#yaha se bash script ka code ha 
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+DEST="$HOME/assignment/backups"
+STAMP=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SRC" ]; then
+    echo "Error: source folder $SRC does not exist"
+    exit 1
+fi
+
+mkdir -p "$DEST"
+tar -czf "$DEST/linux-$STAMP.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $DEST/linux-$STAMP.tar.gz"
+```
+
+output:
+[screenshot-1](screenshots/part%206,%20task%202.png)
+[screenshot-2](screenshots/part6,%20task2-a.png)
+
+Explanation:
+script pehle check karti hai ke source folder maujood hai ya nahi (-d), nahi to error print karke exit 1 karti hai. mkdir -p backup folder banata hai agar missing ho, aur tar -czf timestamp wali compressed archive banata hai.
+
+
+### Part 6, Task 3
+Commands:
+```bash
+nano site_check.sh
+chmod +x site_check.sh
+ls -l site_check.sh
+sudo systemctl start apache2
+systemctl is-active apache2
+./site_check.sh
+echo $?
+sudo systemctl stop apache2
+systemctl is-active apache2
+./site_check.sh
+echo $?
+# yaha se bash file ka code ha 
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$CODE" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL $CODE"
+    exit 1
+fi
+```
+
+Output:
+[screenshot](screenshots/part%206,%20task%203.png)
+
+Explanation:
+curl sirf status code nikalta hai, if check karta hai ke code 200 hai ya nahi, 200 par OK print hota hai, warna FAIL aur code print karke exit 1 hota hai taake cron ya koi aur tool failure pehchan sake.
+
+
+### Part 6, Task 4
+
+Commands:
+```bash
+sudo service cron start
+service cron status
+sudo systemctl start apache2
+systemctl is-active apache2
+crontab -l | tail -n 2
+mkdir -p ~/assignment
+crontab -e
+# ye line end main add krdi thi
+*/2 * * * * /mnt/d/8_Semester/Devops/assignement-01/scripts/site_check.sh >> /home/muhammad/assignment/cron.log 2>&1
+crontab -l
+tail -n 5 ~/assignment/cron.log
+```
+
+Output:
+[screenshot](screenshots/part%206,%20task%204.png)
+
+Explanation:
+Maine `crontab -e` se ek cron job lagayi jo `site_check.sh` ko har 2 minute baad chalati hai (`*/2` ka matlab minute field mein har 2 minute). Command ke aakhir mein `>>` output ko `cron.log` ke end mein append karta hai, purani lines delete nahi hoti. `2>&1` errors (stderr) ko bhi usi file mein bhej deta hai, taake agar script fail ho to wo bhi log mein dikhe. Script aur log dono ka absolute path isliye diya kyunke cron ka environment chhota hota hai aur wahan `~` ya relative path par bharosa nahi kar sakte. Kuch minute ruk kar `tail` se dekha to log mein `OK` ki lines aayin, yaani cron ne script kam az kam 2 baar chalayi. Time fields ka format `minute hour day-of-month month day-of-week` hai: `30 14 * * *` roz 14:30 par chalta hai, aur `0 6 * * 1-5` Monday (1) se Friday (5) tak 06:00 par chalta hai.
