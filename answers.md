@@ -409,3 +409,66 @@ Output:
 
 Issue link: https://github.com/Muhammadsiddiqui07/DevOps_Assignment-01/issues/1
 
+
+### Part 5, Task 1
+
+Commands:
+```bash   
+systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+systemctl status apache2 --no-pager
+systemctl is-active apache2
+sudo systemctl start apache2
+systemctl is-active apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+sudo journalctl -u apache2 --since today --no-pager
+```
+
+Output:
+[screenshot](screenshots/part5,%20task1.png)
+
+Explanation:
+Maine `apache2` install kiya, lekin pehli baar start karne par wo fail ho gaya, kyunke port 80 par pehle se `nginx` chal raha tha (`ss -tulpn | grep ':80 '` se pata chala). Maine `nginx` ko stop aur disable kiya, phir `apache2` start kiya aur status `active (running)` aaya.
+
+Phir maine `systemctl stop apache2` se service band ki, aur `systemctl status` aur `systemctl is-active` se prove kiya ke wo `inactive` hai. Dobara `systemctl start apache2` se chalayi aur `is-active` mein `active` aaya. `systemctl enable apache2` ke baad `systemctl is-enabled apache2` ne `enabled` dikhaya, yani ab ye boot par khud start hogi. Aakhri mein `journalctl -u apache2 --since today` se sirf aaj ke log entries dekhe.
+
+`systemctl start` aur `systemctl enable` mein farq: `start` service ko abhi chalata hai, lekin reboot ke baad wo dobara band ho sakti hai. `enable` service ko boot par automatic start hone ke liye set karta hai, lekin use usi waqt start nahi karta.
+
+
+### Part 5, Task 2
+commands:
+```bash
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+```
+
+Output:
+[screenshot](screenshots/part%205,%20Tasl%202.png)
+
+Explanation:
+`export APP_ENV=staging` se maine ek environment variable banaya. `echo $APP_ENV` aur `printenv APP_ENV` dono ne `staging` dikhaya, yani variable us terminal mein set hai. Jab maine naya terminal khola to wahan `echo $APP_ENV` ne khali line di aur `printenv APP_ENV` ne kuch print nahi kiya, kyunke `export` se variable sirf usi shell session (aur uske child processes) mein rehta hai, naya terminal alag shell hai jo ye variable inherit nahi karta. Variable ko permanent banane ke liye `~/.bashrc` file mein `export APP_ENV=staging` likhna hoga, phir `source ~/.bashrc` chalana hoga.
+
+
+### Part 5, Task 3
+Commands:
+```bash
+sudo apt install openssh-server -y
+sudo systemctl start ssh
+hostname -I
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_lab -C "lab-key"
+ssh-copy-id -i ~/.ssh/id_ed25519_lab.pub muhammad@localhost
+ssh -i ~/.ssh/id_ed25519_lab muhammad@localhost
+exit
+echo "hello" > ~/hello-from-muhammad.txt
+scp -i ~/.ssh/id_ed25519_lab ~/hello-from-muhammad.txt muhammad@localhost:~/
+cat ~/.ssh/authorized_keys
+```
+
+Output:
+[screenshot](screenshots/part5,%20task%203.png)
+[screenshot](screenshots/part%205,%20task%203-a.png)
+
+Explanation:
+id_ed25519_lab (bina .pub) private key hai aur sirf mere paas rehni chahiye. Agar koi aur le le to wo mere naam se un sab machines mein login kar sakta hai jahan meri public key lagi hai. Public key share karna safe hai.Partner available nahi tha, isliye maine ssh localhost use kiya
